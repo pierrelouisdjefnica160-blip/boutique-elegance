@@ -257,6 +257,42 @@ document.getElementById("contactWhatsApp").addEventListener("click", (event) => 
   window.open("https://wa.me/" + WHATSAPP_NUMBER, "_blank");
 });
 
+// ANIMATION TEXTE MOT PAR MOT (HERO)
+function animateWords(selector, startDelay, stepDelay) {
+  const el = document.querySelector(selector);
+  if (!el) return startDelay;
+
+  let delay = startDelay;
+  const nodes = Array.from(el.childNodes);
+  el.innerHTML = "";
+
+  nodes.forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.textContent.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          el.appendChild(document.createTextNode(" "));
+        } else {
+          const span = document.createElement("span");
+          span.className = "word-reveal";
+          span.style.animationDelay = `${delay.toFixed(2)}s`;
+          span.textContent = part;
+          el.appendChild(span);
+          delay += stepDelay;
+        }
+      });
+    } else {
+      el.appendChild(node.cloneNode(true));
+    }
+  });
+
+  return delay;
+}
+
+const nextDelay = animateWords(".hero-content h1", 0.2, 0.12);
+animateWords(".hero-content > p:not(.subtitle)", nextDelay + 0.08, 0.05);
+
 // INITIALISATION
 displayProducts();
 updateCart();
