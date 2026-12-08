@@ -1,6 +1,6 @@
 // NUMERO WHATSAPP DE LA BOUTIQUE
 // Remplacez par votre numéro avec indicatif 509
-const WHATSAPP_NUMBER = "59031587454";
+const WHATSAPP_NUMBER = "50931587454";
 
 // LISTE DES PRODUITS
 const products = [
